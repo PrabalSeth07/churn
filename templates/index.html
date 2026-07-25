@@ -135,19 +135,19 @@
                             name="gender"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.gender %}selected{% endif %}>
 
                             Select Gender
 
                         </option>
 
-                        <option value="Male">
+                        <option value="Male" {% if form_data.gender == 'Male' %}selected{% endif %}>
 
                             Male
 
                         </option>
 
-                        <option value="Female">
+                        <option value="Female" {% if form_data.gender == 'Female' %}selected{% endif %}>
 
                             Female
 
@@ -172,20 +172,20 @@
                             required>
 
                         <option value=""
-                                selected
-                                disabled>
+                                disabled
+                                {% if form_data.SeniorCitizen is none %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="0">
+                        <option value="0" {% if form_data.SeniorCitizen == 0 %}selected{% endif %}>
 
                             No
 
                         </option>
 
-                        <option value="1">
+                        <option value="1" {% if form_data.SeniorCitizen == 1 %}selected{% endif %}>
 
                             Yes
 
@@ -209,19 +209,19 @@
                             name="Partner"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.Partner %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.Partner == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.Partner == 'No' %}selected{% endif %}>
 
                             No
 
@@ -246,19 +246,19 @@
                             name="Dependents"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.Dependents %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.Dependents == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.Dependents == 'No' %}selected{% endif %}>
 
                             No
 
@@ -285,6 +285,7 @@
                         name="tenure"
                         min="0"
                         placeholder="Enter customer tenure"
+                        value="{{ form_data.tenure if form_data.tenure is not none else '' }}"
                         required>
 
                 </div>
@@ -304,19 +305,19 @@
                             name="PhoneService"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.PhoneService %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.PhoneService == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.PhoneService == 'No' %}selected{% endif %}>
 
                             No
 
@@ -341,25 +342,25 @@
                             name="MultipleLines"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.MultipleLines %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.MultipleLines == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.MultipleLines == 'No' %}selected{% endif %}>
 
                             No
 
                         </option>
 
-                        <option value="No phone service">
+                        <option value="No phone service" {% if form_data.MultipleLines == 'No phone service' %}selected{% endif %}>
 
                             No Phone Service
 
@@ -384,25 +385,25 @@
                             name="InternetService"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.InternetService %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="DSL">
+                        <option value="DSL" {% if form_data.InternetService == 'DSL' %}selected{% endif %}>
 
                             DSL
 
                         </option>
 
-                        <option value="Fiber optic">
+                        <option value="Fiber optic" {% if form_data.InternetService == 'Fiber optic' %}selected{% endif %}>
 
                             Fiber Optic
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.InternetService == 'No' %}selected{% endif %}>
 
                             No
 
@@ -427,25 +428,25 @@
                             name="OnlineSecurity"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.OnlineSecurity %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.OnlineSecurity == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.OnlineSecurity == 'No' %}selected{% endif %}>
 
                             No
 
                         </option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.OnlineSecurity == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -470,25 +471,25 @@
                             name="OnlineBackup"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.OnlineBackup %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.OnlineBackup == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.OnlineBackup == 'No' %}selected{% endif %}>
 
                             No
 
                         </option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.OnlineBackup == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -512,17 +513,17 @@
                             name="DeviceProtection"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.DeviceProtection %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">Yes</option>
+                        <option value="Yes" {% if form_data.DeviceProtection == 'Yes' %}selected{% endif %}>Yes</option>
 
-                        <option value="No">No</option>
+                        <option value="No" {% if form_data.DeviceProtection == 'No' %}selected{% endif %}>No</option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.DeviceProtection == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -547,17 +548,17 @@
                             name="TechSupport"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.TechSupport %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">Yes</option>
+                        <option value="Yes" {% if form_data.TechSupport == 'Yes' %}selected{% endif %}>Yes</option>
 
-                        <option value="No">No</option>
+                        <option value="No" {% if form_data.TechSupport == 'No' %}selected{% endif %}>No</option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.TechSupport == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -582,17 +583,17 @@
                             name="StreamingTV"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.StreamingTV %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">Yes</option>
+                        <option value="Yes" {% if form_data.StreamingTV == 'Yes' %}selected{% endif %}>Yes</option>
 
-                        <option value="No">No</option>
+                        <option value="No" {% if form_data.StreamingTV == 'No' %}selected{% endif %}>No</option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.StreamingTV == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -617,17 +618,17 @@
                             name="StreamingMovies"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.StreamingMovies %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">Yes</option>
+                        <option value="Yes" {% if form_data.StreamingMovies == 'Yes' %}selected{% endif %}>Yes</option>
 
-                        <option value="No">No</option>
+                        <option value="No" {% if form_data.StreamingMovies == 'No' %}selected{% endif %}>No</option>
 
-                        <option value="No internet service">
+                        <option value="No internet service" {% if form_data.StreamingMovies == 'No internet service' %}selected{% endif %}>
 
                             No Internet Service
 
@@ -652,25 +653,25 @@
                             name="Contract"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.Contract %}selected{% endif %}>
 
                             Select Contract
 
                         </option>
 
-                        <option value="Month-to-month">
+                        <option value="Month-to-month" {% if form_data.Contract == 'Month-to-month' %}selected{% endif %}>
 
                             Month-to-Month
 
                         </option>
 
-                        <option value="One year">
+                        <option value="One year" {% if form_data.Contract == 'One year' %}selected{% endif %}>
 
                             One Year
 
                         </option>
 
-                        <option value="Two year">
+                        <option value="Two year" {% if form_data.Contract == 'Two year' %}selected{% endif %}>
 
                             Two Year
 
@@ -695,19 +696,19 @@
                             name="PaperlessBilling"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.PaperlessBilling %}selected{% endif %}>
 
                             Select
 
                         </option>
 
-                        <option value="Yes">
+                        <option value="Yes" {% if form_data.PaperlessBilling == 'Yes' %}selected{% endif %}>
 
                             Yes
 
                         </option>
 
-                        <option value="No">
+                        <option value="No" {% if form_data.PaperlessBilling == 'No' %}selected{% endif %}>
 
                             No
 
@@ -732,31 +733,31 @@
                             name="PaymentMethod"
                             required>
 
-                        <option value="" selected disabled>
+                        <option value="" disabled {% if not form_data.PaymentMethod %}selected{% endif %}>
 
                             Select Payment Method
 
                         </option>
 
-                        <option value="Electronic check">
+                        <option value="Electronic check" {% if form_data.PaymentMethod == 'Electronic check' %}selected{% endif %}>
 
                             Electronic Check
 
                         </option>
 
-                        <option value="Mailed check">
+                        <option value="Mailed check" {% if form_data.PaymentMethod == 'Mailed check' %}selected{% endif %}>
 
                             Mailed Check
 
                         </option>
 
-                        <option value="Bank transfer (automatic)">
+                        <option value="Bank transfer (automatic)" {% if form_data.PaymentMethod == 'Bank transfer (automatic)' %}selected{% endif %}>
 
                             Bank Transfer (Automatic)
 
                         </option>
 
-                        <option value="Credit card (automatic)">
+                        <option value="Credit card (automatic)" {% if form_data.PaymentMethod == 'Credit card (automatic)' %}selected{% endif %}>
 
                             Credit Card (Automatic)
 
@@ -784,6 +785,7 @@
                         class="form-control"
                         name="MonthlyCharges"
                         placeholder="Enter monthly charges"
+                        value="{{ form_data.MonthlyCharges if form_data.MonthlyCharges is not none else '' }}"
                         required>
 
                 </div>
@@ -806,6 +808,7 @@
                         class="form-control"
                         name="TotalCharges"
                         placeholder="Enter total charges"
+                        value="{{ form_data.TotalCharges if form_data.TotalCharges is not none else '' }}"
                         required>
 
                 </div>
@@ -827,7 +830,7 @@
 
         </form>
 
-                {% if prediction %}
+                {% if prediction is defined and prediction is not none %}
 
         <div class="result-card">
 

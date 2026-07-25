@@ -49,6 +49,29 @@ app = FastAPI(
 templates = Jinja2Templates(directory="templates")
 
 
+EMPTY_FORM_DATA = {
+    "gender": None,
+    "SeniorCitizen": None,
+    "Partner": None,
+    "Dependents": None,
+    "tenure": None,
+    "PhoneService": None,
+    "MultipleLines": None,
+    "InternetService": None,
+    "OnlineSecurity": None,
+    "OnlineBackup": None,
+    "DeviceProtection": None,
+    "TechSupport": None,
+    "StreamingTV": None,
+    "StreamingMovies": None,
+    "Contract": None,
+    "PaperlessBilling": None,
+    "PaymentMethod": None,
+    "MonthlyCharges": None,
+    "TotalCharges": None,
+}
+
+
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
 
@@ -56,7 +79,8 @@ async def home(request: Request):
     request=request,
     name="index.html",
     context={
-        "request": request
+        "request": request,
+        "form_data": EMPTY_FORM_DATA
     }
 )
 
@@ -88,6 +112,30 @@ async def predict(
 
 ):
 
+    # Keep hold of whatever was submitted so we can re-populate the form
+    # on the response, regardless of whether prediction succeeds or fails.
+    submitted_form_data = {
+        "gender": gender,
+        "SeniorCitizen": SeniorCitizen,
+        "Partner": Partner,
+        "Dependents": Dependents,
+        "tenure": tenure,
+        "PhoneService": PhoneService,
+        "MultipleLines": MultipleLines,
+        "InternetService": InternetService,
+        "OnlineSecurity": OnlineSecurity,
+        "OnlineBackup": OnlineBackup,
+        "DeviceProtection": DeviceProtection,
+        "TechSupport": TechSupport,
+        "StreamingTV": StreamingTV,
+        "StreamingMovies": StreamingMovies,
+        "Contract": Contract,
+        "PaperlessBilling": PaperlessBilling,
+        "PaymentMethod": PaymentMethod,
+        "MonthlyCharges": MonthlyCharges,
+        "TotalCharges": TotalCharges,
+    }
+
     try:
 
         customer = CustomerInput(
@@ -116,15 +164,8 @@ async def predict(
 
         input_df = customer.to_dataframe()
 
-        # pipeline = PredictPipeline(
-
-        #     model=request.app.state.model,
-        #     preprocessor=request.app.state.preprocessor
-
-        # )
         pipeline = request.app.state.pipeline
 
-        
         prediction,churn_probability,stay_probability= pipeline.predict(input_df)
 
         return templates.TemplateResponse(
@@ -134,7 +175,8 @@ async def predict(
         "request": request,
         "prediction": prediction,
         "churn_probability": churn_probability,
-        "stay_probability": stay_probability
+        "stay_probability": stay_probability,
+        "form_data": submitted_form_data
     }
 )
 
@@ -145,7 +187,8 @@ async def predict(
             name="index.html",
             context={
                 "request": request,
-                "error": "Prediction failed."
+                "error": "Prediction failed.",
+                "form_data": submitted_form_data
             }
         )
 
