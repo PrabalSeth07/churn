@@ -6,4 +6,9 @@ scikit-learn
 catboost
 xgboost
 joblib
-#-e .
+fastapi
+uvicorn
+jinja2
+python-multipart
+pydantic
+-e .
