@@ -235,3 +235,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Environment variables
+.env.*
+!.env.example
+
+# Test and coverage files
+.coverage
+htmlcov/
