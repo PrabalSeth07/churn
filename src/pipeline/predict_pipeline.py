@@ -3,33 +3,27 @@ import pandas as pd
 
 class PredictPipeline:
 
-    def __init__(self, model, preprocessor):
+    def __init__(self, pipeline):
 
-        if model is None:
-            raise ValueError("Model cannot be None.")
+        if pipeline is None:
+            raise ValueError("Pipeline cannot be None.")
 
-        if preprocessor is None:
-            raise ValueError("Preprocessor cannot be None.")
-
-        self.model = model
-        self.preprocessor = preprocessor
+        self.pipeline = pipeline
 
     def predict(self, features: pd.DataFrame):
 
-        transformed_features = self.preprocessor.transform(features)
-
-        prediction = int(self.model.predict(transformed_features)[0])
+        prediction = int(self.pipeline.predict(features)[0])
 
         churn_probability = None
         stay_probability = None
 
-        if hasattr(self.model, "predict_proba"):
+        if hasattr(self.pipeline, "predict_proba"):
 
-            probabilities = self.model.predict_proba(transformed_features)[0]
+            probabilities = self.pipeline.predict_proba(features)[0]
 
             class_probability = {
                 int(cls): float(prob)
-                for cls, prob in zip(self.model.classes_, probabilities)
+                for cls, prob in zip(self.pipeline.classes_, probabilities)
             }
 
             churn_probability = round(
