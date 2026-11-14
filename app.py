@@ -14,23 +14,17 @@ from src.utils import load_object
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    app.state.model = load_object("artifacts/model.pkl")
-    app.state.preprocessor = load_object("artifacts/preprocessor.pkl")
+        app.state.model = load_object("artifacts/model.pkl")
 
-    app.state.pipeline = PredictPipeline(
+        app.state.pipeline = PredictPipeline(
+        pipeline=app.state.model
+    )
 
-    model=app.state.model,
+        print("Model Pipeline loaded successfully.")
 
-    preprocessor=app.state.preprocessor
+        yield
 
-)
-
-    print("Model loaded successfully.")
-    print("Preprocessor loaded successfully.")
-
-    yield
-
-    print("Application shutting down.")
+        print("Application shutting down.")
 
 
 app = FastAPI(
