@@ -2,10 +2,6 @@ import os
 import sys
 import pandas as pd
 
-from src.components.data_transformation import DataTransformation
-
-from src.components.model_trainer import ModelTrainer
-
 from sklearn.model_selection import train_test_split
 from dataclasses import dataclass
 
@@ -62,20 +58,12 @@ class DataIngestion:
             raise CustomException(e, sys)
         
 if __name__ == "__main__":
-    obj = DataIngestion()
 
-    train_data, test_data = obj.initiate_data_ingestion()
+    from src.pipeline.train_pipeline import TrainPipeline
 
-    data_transformation = DataTransformation()
+    train_pipeline = TrainPipeline()
 
-    train_arr, test_arr, preprocessor_path = (
-        data_transformation.initiate_data_transformation(
-            train_data,
-            test_data
-        )
-    )
-    modeltrainer = ModelTrainer()
-    result = modeltrainer.initiate_model_trainer(train_arr, test_arr)
+    result = train_pipeline.run_pipeline()
 
     print("\nBest Model:", result["best_model"])
     print(f"Accuracy : {result['accuracy']:.4f}")
