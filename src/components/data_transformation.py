@@ -80,7 +80,7 @@ class DataTransformation:
         
     def initiate_data_transformation(self, train_path, test_path):
         try:
-        # Load train and test datasets
+            # Load train and test datasets
             train_df = pd.read_csv(train_path)
             test_df = pd.read_csv(test_path)
 
@@ -89,8 +89,6 @@ class DataTransformation:
             train_df = train_df.drop(columns=["customerID"])
             test_df = test_df.drop(columns=["customerID"])
 
-            # Creating preprocessing object
-            preprocessing_obj = self.get_data_transformer_object()
             target_column_name = "Churn"
 
             # Separate input features and target variable
@@ -106,6 +104,7 @@ class DataTransformation:
 
             target_feature_test_df = test_df[target_column_name]
 
+            # Convert target labels into numerical values
             target_feature_train_df = target_feature_train_df.map({
                 "No": 0,
                 "Yes": 1
@@ -117,43 +116,14 @@ class DataTransformation:
             })
 
             logging.info(
-                "Applying preprocessing object on training and testing datasets."
+                "Data transformation completed. Raw features and targets prepared."
             )
-
-            # Learn preprocessing from training data and apply it
-            input_feature_train_arr = preprocessing_obj.fit_transform(
-                input_feature_train_df
-            )
-
-            # Applying same preprocessing on test data
-            input_feature_test_arr = preprocessing_obj.transform(
-                input_feature_test_df
-            )
-
-            # Combined transformed features with target column
-            train_arr = np.c_[
-                input_feature_train_arr,
-                np.array(target_feature_train_df)
-            ]
-
-            test_arr = np.c_[
-                input_feature_test_arr,
-                np.array(target_feature_test_df)
-            ]
-
-            logging.info("Saving preprocessing object.")
-
-            save_object(
-                file_path=self.data_transformation_config.preprocessor_obj_file_path,
-                obj=preprocessing_obj
-            )
-
-            logging.info("Data Transformation completed successfully.")
 
             return (
-                train_arr,
-                test_arr,
-                self.data_transformation_config.preprocessor_obj_file_path
+                input_feature_train_df,
+                input_feature_test_df,
+                target_feature_train_df,
+                target_feature_test_df
             )
 
         except Exception as e:
