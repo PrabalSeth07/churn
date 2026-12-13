@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 
+from src.logger import logging
 import uvicorn
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse
@@ -20,11 +21,11 @@ async def lifespan(app: FastAPI):
         pipeline=app.state.model
     )
 
-        print("Model Pipeline loaded successfully.")
+        logging.info("Model Pipeline loaded successfully.")
 
         yield
 
-        print("Application shutting down.")
+        logging.info("Application shutting down.")
 
 
 app = FastAPI(
@@ -175,6 +176,8 @@ async def predict(
 )
 
     except Exception:
+
+        logging.exception("Prediction failed.")
 
         return templates.TemplateResponse(
             request=request,

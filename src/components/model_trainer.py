@@ -58,6 +58,19 @@ class ModelTrainer:
             logging.info("Received training and testing datasets.")
 
             RANDOM_STATE = 42
+
+            negative_count = (y_train == 0).sum()
+            positive_count = (y_train == 1).sum()
+
+            if positive_count == 0 or negative_count == 0:
+                raise ValueError("Training data must contain both target classes.")
+
+            scale_pos_weight = float(negative_count / positive_count)
+
+            logging.info(
+                f"XGBoost scale_pos_weight: {scale_pos_weight:.4f}"
+            )
+
             preprocessing_obj = DataTransformation().get_data_transformer_object()
 
             models = {
@@ -108,7 +121,7 @@ class ModelTrainer:
                     ("classifier", XGBClassifier(
                         random_state=RANDOM_STATE,
                         eval_metric="logloss",
-                        scale_pos_weight=2.77
+                        scale_pos_weight=scale_pos_weight
                     ))
                 ]),
 
@@ -195,12 +208,6 @@ class ModelTrainer:
             )
 
             best_model = trained_models[best_model_name]
-            best_model_score = model_report[best_model_name]["cv_f1"]
-
-            save_object(
-                file_path=self.model_trainer_config.trained_model_file_path,
-                obj=best_model
-            )
 
             y_pred = best_model.predict(X_test)
             y_prob = best_model.predict_proba(X_test)[:, 1]
@@ -210,6 +217,13 @@ class ModelTrainer:
             recall = recall_score(y_test, y_pred)
             f1 = f1_score(y_test, y_pred)
             roc_auc = roc_auc_score(y_test, y_prob)
+
+            save_object(
+                file_path=self.model_trainer_config.trained_model_file_path,
+                obj=best_model
+            )
+
+            logging.info("Best model pipeline saved successfully.")
 
             logging.info(
                 f"Accuracy: {accuracy:.4f},"

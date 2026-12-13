@@ -4,15 +4,9 @@ import sys
 import joblib
 
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
-# from sklearn.metrics import (
-#     accuracy_score,
-#     precision_score,
-#     recall_score,
-#     f1_score,
-#     roc_auc_score
-# )
 
 from src.exception import CustomException
+from src.logger import logging
 
 
 def save_object(file_path, obj):
@@ -38,12 +32,15 @@ def evaluate_models(X_train, y_train, models, param):
     """
     Returns:
         report (dict): Performance metrics of each model.
+        trained_models (dict): Best fitted pipeline for each model.
     """
     try:
         report = {}
         trained_models = {}
 
         for name, model in models.items():
+
+            logging.info(f"Training started: {name}")
 
             cv_strategy = StratifiedKFold(
                 n_splits=5,
@@ -69,6 +66,15 @@ def evaluate_models(X_train, y_train, models, param):
                 "cv_f1": gs.best_score_,
                 "best_params": gs.best_params_
             }
+
+            logging.info(
+                f"Training completed: {name} | "
+                f"CV F1: {gs.best_score_:.4f}"
+            )
+
+            logging.info(
+                f"Best parameters for {name}: {gs.best_params_}"
+            )
 
         return report, trained_models
 

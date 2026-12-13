@@ -64,3 +64,15 @@ class TrainPipeline:
 
         except Exception as e:
             raise CustomException(e, sys)
+if __name__ == "__main__":
+
+    train_pipeline = TrainPipeline()
+
+    result = train_pipeline.run_pipeline()
+
+    print("\nBest Model:", result["best_model"])
+    print(f"Accuracy : {result['accuracy']:.4f}")
+    print(f"Precision: {result['precision']:.4f}")
+    print(f"Recall   : {result['recall']:.4f}")
+    print(f"F1 Score : {result['f1']:.4f}")
+    print(f"ROC-AUC  : {result['roc_auc']:.4f}")
