@@ -161,19 +161,24 @@ async def predict(
 
         pipeline = request.app.state.pipeline
 
-        prediction,churn_probability,stay_probability= pipeline.predict(input_df)
+        prediction, churn_probability, stay_probability = (
+        pipeline.predict(input_df)
+        )
+
+        explanation = pipeline.explain(input_df, top_n=5)
 
         return templates.TemplateResponse(
-    request=request,
-    name="index.html",
-    context={
-        "request": request,
-        "prediction": prediction,
-        "churn_probability": churn_probability,
-        "stay_probability": stay_probability,
-        "form_data": submitted_form_data
-    }
-)
+            request=request,
+            name="index.html",
+            context={
+                "request": request,
+                "prediction": prediction,
+                "churn_probability": churn_probability,
+                "stay_probability": stay_probability,
+                "explanation": explanation,
+                "form_data": submitted_form_data
+            }
+        )
 
     except Exception:
 

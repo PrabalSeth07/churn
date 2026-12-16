@@ -1,5 +1,8 @@
 import pandas as pd
 
+from src.pipeline.explain_pipeline import ExplainPipeline
+from src.logger import logging
+
 
 class PredictPipeline:
 
@@ -9,6 +12,16 @@ class PredictPipeline:
             raise ValueError("Pipeline cannot be None.")
 
         self.pipeline = pipeline
+
+        try:
+            self.explain_pipeline = ExplainPipeline(pipeline)
+
+            logging.info("SHAP explainer initialized successfully.")
+
+        except Exception:
+            self.explain_pipeline = None
+
+            logging.exception("SHAP explainer initialization failed.")
 
     def predict(self, features: pd.DataFrame):
 
@@ -41,3 +54,20 @@ class PredictPipeline:
             churn_probability,
             stay_probability
         )
+
+    def explain(self, features: pd.DataFrame, top_n=5):
+
+        if self.explain_pipeline is None:
+            return None
+
+        try:
+            return self.explain_pipeline.explain(
+                features,
+                top_n=top_n
+            )
+
+        except Exception:
+
+            logging.exception("SHAP explanation failed.")
+
+            return None
