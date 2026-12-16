@@ -1,0 +1,36 @@
+
+# Git
+.git
+.gitignore
+
+# Virtual environments
+newenv/
+venv/
+.venv/
+env/
+
+# Python generated files
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+build/
+dist/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs and training-generated files
+logs/
+**/catboost_info/
+
+# Notebooks and datasets
+notebook/
+
+# Model artifacts - keep only the active model
+artifacts/*
+!artifacts/model.pkl
+
+# Environment variables
+.env
+.env.*
