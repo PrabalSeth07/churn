@@ -1,6 +1,8 @@
 
 import sys
 
+import mlflow
+
 from src.components.data_ingestion import DataIngestion
 from src.components.data_transformation import DataTransformation
 from src.components.model_trainer import ModelTrainer
@@ -13,54 +15,59 @@ class TrainPipeline:
 
     def run_pipeline(self):
         try:
-            logging.info("Training pipeline started.")
+            mlflow.set_tracking_uri("http://127.0.0.1:5000")
+            mlflow.set_experiment("RetainXAI-Churn-Prediction")
 
-            # Step 1: Data Ingestion
-            logging.info("Starting data ingestion.")
+            with mlflow.start_run(run_name="RetainXAI-Training"):
 
-            data_ingestion = DataIngestion()
+                logging.info("Training pipeline started.")
 
-            train_data, test_data = (
-                data_ingestion.initiate_data_ingestion()
-            )
+                # Step 1: Data Ingestion
+                logging.info("Starting data ingestion.")
 
-            logging.info("Data ingestion completed.")
+                data_ingestion = DataIngestion()
 
-            # Step 2: Data Transformation
-            logging.info("Starting data transformation.")
-
-            data_transformation = DataTransformation()
-
-            X_train, X_test, y_train, y_test = (
-                data_transformation.initiate_data_transformation(
-                    train_data,
-                    test_data
+                train_data, test_data = (
+                    data_ingestion.initiate_data_ingestion()
                 )
-            )
 
-            logging.info("Data transformation completed.")
+                logging.info("Data ingestion completed.")
 
-            # Step 3: Model Training
-            logging.info("Starting model training.")
+                # Step 2: Data Transformation
+                logging.info("Starting data transformation.")
 
-            model_trainer = ModelTrainer()
+                data_transformation = DataTransformation()
 
-            result = model_trainer.initiate_model_trainer(
-                X_train,
-                X_test,
-                y_train,
-                y_test
-            )
+                X_train, X_test, y_train, y_test = (
+                    data_transformation.initiate_data_transformation(
+                        train_data,
+                        test_data
+                    )
+                )
 
-            logging.info("Model training completed.")
-            logging.info(
-            f"Evaluation Results: {result}"
-            )
-            logging.info(
-                f"Best Model: {result['best_model']}"
-            )
+                logging.info("Data transformation completed.")
 
-            return result
+                # Step 3: Model Training
+                logging.info("Starting model training.")
+
+                model_trainer = ModelTrainer()
+
+                result = model_trainer.initiate_model_trainer(
+                    X_train,
+                    X_test,
+                    y_train,
+                    y_test
+                )
+
+                logging.info("Model training completed.")
+                logging.info(
+                f"Evaluation Results: {result}"
+                )
+                logging.info(
+                    f"Best Model: {result['best_model']}"
+                )
+
+                return result
 
         except Exception as e:
             raise CustomException(e, sys)

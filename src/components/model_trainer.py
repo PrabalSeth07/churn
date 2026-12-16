@@ -55,6 +55,7 @@ class ModelTrainer:
 
     def initiate_model_trainer(self, X_train, X_test, y_train, y_test):
         try:
+            import mlflow
             logging.info("Received training and testing datasets.")
 
             RANDOM_STATE = 42
@@ -224,6 +225,25 @@ class ModelTrainer:
             )
 
             logging.info("Best model pipeline saved successfully.")
+
+            # MLflow tracking
+            mlflow.log_param("best_model", best_model_name)
+
+            mlflow.log_metrics({
+                "best_cv_f1": model_report[best_model_name]["cv_f1"],
+                "test_accuracy": accuracy,
+                "test_precision": precision,
+                "test_recall": recall,
+                "test_f1": f1,
+                "test_roc_auc": roc_auc
+            })
+
+            mlflow.log_artifact(
+                self.model_trainer_config.trained_model_file_path,
+                artifact_path="model"
+            )
+
+            logging.info("Final metrics and model artifact logged to MLflow.")
 
             logging.info(
                 f"Accuracy: {accuracy:.4f},"

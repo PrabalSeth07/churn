@@ -34,3 +34,9 @@ artifacts/*
 # Environment variables
 .env
 .env.*
+
+# MLflow experiment tracking
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-*
