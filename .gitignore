@@ -3,7 +3,9 @@
 .streamlit/secrets.toml
 
 # Virtual environment
-artifacts/
+artifacts/*
+!artifacts/model.pkl
+
 newenv/
 
 #Catboost info
