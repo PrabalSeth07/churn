@@ -27,3 +27,14 @@ jobs:
 
       - name: Run Pytest
         run: python -m pytest tests/ -v
+
+  docker-build:
+      needs: test
+      runs-on: ubuntu-latest
+
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v6
+
+        - name: Build Docker image
+          run: docker build -t retainxai:ci .
